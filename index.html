@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《新媒体技术应用》期末实操考核·个人交付页</title>
+<style>
+  :root {
+    --blue: #2563eb;
+    --ink: #1f2430;
+    --muted: #8b94a5;
+    --line: #e2e6ee;
+    --info-bg: #f1f4f9;
+    --tip-bg: #fffaf0;
+    --tip-line: #f0dcb4;
+    --ok: #12a150;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 {
+    text-align: center;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 22px;
+    letter-spacing: .3px;
+  }
+  .info {
+    background: var(--info-bg);
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-bottom: 26px;
+    font-size: 13.5px;
+  }
+  .info div + div { margin-top: 4px; }
+  .info b { font-weight: 600; }
+  .info .gap { display: inline-block; width: 22px; }
+  .sec-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 26px 0 14px;
+  }
+  .sec-title::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 19px;
+    background: var(--blue);
+    border-radius: 2px;
+  }
+  .ticket-tip {
+    background: var(--tip-bg);
+    border: 1px solid var(--tip-line);
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: #8a6d3b;
+    font-size: 13.5px;
+  }
+  .ticket-tip img { max-width: 100%; height: auto; border-radius: 6px; display: block; margin-top: 10px; }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    background: #fff;
+  }
+  .card h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 18px;
+  }
+  .card h2 .code { margin-right: 8px; }
+  .card h2 .score { color: var(--muted); font-weight: 400; margin-left: 8px; font-size: 14px; }
+  .sub-h {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 18px 0 10px;
+  }
+  .sub-h:first-of-type { margin-top: 0; }
+  ul.deliver { list-style: none; padding: 0; margin: 0; }
+  ul.deliver > li { margin-bottom: 18px; }
+  ul.deliver > li:last-child { margin-bottom: 0; }
+  .item-title { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .item-title::before { content: "•"; color: var(--ink); font-weight: 700; }
+  .item-title .txt { flex: 1; min-width: 240px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--ok);
+    white-space: nowrap;
+  }
+  .badge .box {
+    display: inline-block;
+    width: 13px; height: 13px;
+    border: 1px solid #b9c2d0;
+    border-radius: 2px;
+    line-height: 11px;
+    text-align: center;
+    font-size: 10px;
+    color: var(--ok);
+    font-weight: 700;
+  }
+  .hint {
+    color: #a0a8b7;
+    font-size: 12px;
+    margin: 3px 0 8px 15px;
+  }
+  .asset {
+    margin: 0 0 0 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 9px 12px;
+  }
+  .asset .name { font-size: 13px; color: var(--ink); flex: 1; min-width: 200px; word-break: break-all; }
+  .asset .name small { display: block; color: var(--muted); font-size: 11.5px; }
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--blue);
+    color: #fff;
+    font-size: 12.5px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .btn:hover { filter: brightness(.93); }
+  .preview { margin: 10px 0 0 15px; }
+  .preview img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    display: block;
+  }
+  .quote {
+    margin: 10px 0 0 15px;
+    background: #f8fafc;
+    border-left: 3px solid var(--blue);
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    color: #374151;
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    height: 340px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    margin-top: 10px;
+  }
+  details { margin: 8px 0 0 15px; }
+  summary { cursor: pointer; color: var(--blue); font-size: 12.5px; }
+  details ul { margin: 6px 0 0; padding-left: 20px; color: #4b5563; font-size: 12.5px; }
+  @media (max-width: 640px) {
+    .wrap { padding: 22px 14px 48px; }
+    .card { padding: 18px 16px; }
+    .asset, .preview, .quote, .hint, details { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>《新媒体技术应用》期末实操考核·个人交付页</h1>
+
+  <div class="info">
+    <div><b>姓名：</b>李轩宇<span class="gap"></span><b>学号：</b>2024101010322<span class="gap"></span><b>班级：</b>24市营本科3班</div>
+    <div><b>考核模式：</b>A 卷（正常考核）<span class="gap"></span><b>生成时间：</b>2026/12/31 14:59:41</div>
+  </div>
+
+  <div class="sec-title">抽题凭条</div>
+  <div class="ticket-tip">
+    <img src="24市营本科3班-李轩宇-2024101010322-抽题凭条.png" alt="期末实操考核抽题凭条" style="max-width:560px;width:100%;display:block;margin:0 auto;">
+  </div>
+
+  <div class="sec-title">题目作品区（共 3 题）</div>
+
+  <!-- 11B -->
+  <div class="card">
+    <h2><span class="code">11B</span>三件套综合办公任务（综合题，50分）<span class="score">（50分）</span></h2>
+
+    <div class="sub-h">过程性截图（必交）</div>
+    <ul class="deliver">
+      <li>
+        <div class="item-title"><span class="txt">（本题为结果型任务，过程体现在成品中）</span><span class="badge"><span class="box">✓</span>已挂网</span></div>
+        <div class="hint">在此放置过程截图（JPG/PNG直呈）：可预览的成品 + 一键下载链接，文件命名「班级-姓名-学号-11B-内容说明」</div>
+      </li>
+    </ul>
+
+    <div class="sub-h">最终成品（必交）</div>
+    <ul class="deliver">
+      <li>
+        <div class="item-title"><span class="txt">活动通知Word文档DOCX 1份（1页，样式系统排版，含页眉页脚）</span><span class="badge"><span class="box">✓</span>已挂网</span></div>
+        <div class="hint">在此放置成品：可预览的成品 + 一键下载链接，文件命名「班级-姓名-学号-11B-内容说明」</div>
+        <div class="asset">
+          <div class="name">24市营本科3班-李轩宇-2024101010322-11B-活动通知.docx<small>DOCX ｜ 1 页 ｜ 样式系统 + 页脚页码</small></div>
+          <a class="btn" href="24市营本科3班-李轩宇-2024101010322-11B-活动通知.docx" download>一键下载</a>
+        </div>
+        <details><summary>查看内容摘要</summary><ul>
+          <li>拾光咖啡门店周年庆活动通知，时间 2026年11月31日—12月15日，地点拾光咖啡门店</li>
+          <li>3 条活动规则：满额赠甜点 / 打卡集章兑换周边或优惠券 / 每人每项限享一次</li>
+          <li>落款：主办部门「拾光咖啡门店」，发布日期 2026年11月30日</li>
+        </ul></details>
+      </li>
+      <li>
+        <div class="item-title"><span class="txt">活动预算表XLSX 1个（公式计算金额与合计，表头有填充色与边框）</span><span class="badge"><span class="box">✓</span>已挂网</span></div>
+        <div class="hint">在此放置成品：可预览的成品 + 一键下载链接，文件命名「班级-姓名-学号-11B-内容说明」</div>
+        <div class="asset">
+          <div class="name">24市营本科3班-李轩宇-2024101010322-11B-活动预算表.xlsx<small>XLSX ｜ 10 项明细 ｜ 金额公式 =单价×数量，合计 =SUM(E2:E11) = 3,310 元</small></div>
+          <a class="btn" href="24市营本科3班-李轩宇-2024101010322-11B-活动预算表.xlsx" download>一键下载</a>
+        </div>
+      </li>
+      <li>
+        <div class="item-title"><span class="txt">汇报PPT PPTX 1份（3页：封面/活动亮点/预算概览，母版统一，第2页含自定义动画）</span><span class="badge"><span class="box">✓</span>已挂网</span></div>
+        <div class="hint">在此放置成品：可预览的成品 + 一键下载链接，文件命名「班级-姓名-学号-11B-内容说明」</div>
+        <div class="asset">
+          <div class="name">24市营本科3班-李轩宇-2024101010322-11B-汇报PPT.pptx<small>PPTX ｜ 3 页 ｜ 母版统一 + 第 2 页自定义动画</small></div>
+          <a class="btn" href="24市营本科3班-李轩宇-2024101010322-11B-汇报PPT.pptx" download>一键下载</a>
+        </div>
+        <details><summary>查看内容摘要</summary><ul>
+          <li>P1 封面：拾光咖啡周年庆活动方案汇报，汇报人李轩宇，24市营本科3班</li>
+          <li>P2 活动亮点：到店福利拉客流 / 互动打卡促传播 / 抽奖福利留复购（含动画）</li>
+          <li>P3 预算概览：总预算 3,310 元，饮品甜点 1470 元、活动物料 380 元、礼品奖品 1300 元、杂费 160 元</li>
+        </ul></details>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 7A -->
+  <div class="card">
+    <h2><span class="code">7A</span>全景漫游初体验（基础题，25分）<span class="score">（25分）</span></h2>
+
+    <div class="sub-h">过程性截图（必交）</div>
+    <ul class="deliver">
+      <li>
+        <div class="item-title"><span class="txt">720云项目创建后后台截图1张</span><span class="badge"><span class="box">✓</span>已挂网</span></div>
+        <div class="hint">在此放置过程截图（JPG/PNG直呈）：可预览的成品 + 一键下载链接，文件命名「班级-姓名-学号-7A-内容说明」</div>
+        <div class="asset">
+          <div class="name">24市营本科3班-李轩宇-2024101010322-7A-720云后台截图.png<small>PNG ｜ 720云全景漫游作品管理后台</small></div>
+          <a class="btn" href="24市营本科3班-李轩宇-2024101010322-7A-720云后台截图.png" download>一键下载</a>
+        </div>
+        <div class="preview"><img src="24市营本科3班-李轩宇-2024101010322-7A-720云后台截图.png" alt="720云项目创建后后台截图"></div>
+      </li>
+    </ul>
+
+    <div class="sub-h">最终成品（必交）</div>
+    <ul class="deliver">
+      <li>
+        <div class="item-title"><span class="txt">720云全景漫游作品链接</span><span class="badge"><span class="box">✓</span>已挂网</span></div>
+        <div class="hint">在此放置成品：可预览的成品 + 一键下载链接，文件命名「班级-姓名-学号-7A-内容说明」</div>
+        <div class="asset">
+          <div class="name">https://www.720yun.com/t/9baku72qsfy<small>公开可访问 ｜ 全景漫游作品「图书馆」</small></div>
+          <a class="btn" href="https://www.720yun.com/t/9baku72qsfy" target="_blank" rel="noopener">打开作品</a>
+        </div>
+        <iframe src="https://www.720yun.com/t/9baku72qsfy" title="720云全景漫游作品预览" loading="lazy" allowfullscreen></iframe>
+      </li>
+      <li>
+        <div class="item-title"><span class="txt">360°全景图原图JPG 1张</span><span class="badge"><span class="box">✓</span>已挂网</span></div>
+        <div class="hint">在此放置成品：可预览的成品 + 一键下载链接，文件命名「班级-姓名-学号-7A-内容说明」</div>
+        <div class="asset">
+          <div class="name">24市营本科3班-李轩宇-2024101010322-7A-360全景图原图.jpg<small>JPG ｜ 2688×1344（2:1 等距柱状投影）｜ 无明显接缝、畸变可控</small></div>
+          <a class="btn" href="24市营本科3班-李轩宇-2024101010322-7A-360全景图原图.jpg" download>一键下载</a>
+        </div>
+        <div class="preview"><img src="24市营本科3班-李轩宇-2024101010322-7A-360全景图原图.jpg" alt="360度全景图原图"></div>
+      </li>
+      <li>
+        <div class="item-title"><span class="txt">50字作品简介文案1份</span><span class="badge"><span class="box">✓</span>已挂网</span></div>
+        <div class="hint">在此放置成品：可预览的成品 + 一键下载链接，文件命名「班级-姓名-学号-7A-内容说明」</div>
+        <div class="asset">
+          <div class="name">24市营本科3班-李轩宇-2024101010322-7A-50字作品简介文案.txt<small>TXT ｜ 50 个汉字（不含标点）</small></div>
+          <a class="btn" href="24市营本科3班-李轩宇-2024101010322-7A-50字作品简介文案.txt" download>一键下载</a>
+        </div>
+        <div class="quote">走进校园图书馆，沉浸式漫游书香空间。阅览区、静谧书廊与满窗阳光尽收眼底，邀你提前感受校园氛围，遇见理想大学时光。</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 12A -->
+  <div class="card">
+    <h2><span class="code">12A</span>活动策划简案（基础题，25分）<span class="score">（25分）</span></h2>
+
+    <div class="sub-h">过程性截图（必交）</div>
+    <ul class="deliver">
+      <li>
+        <div class="item-title"><span class="txt">（本题为结果型任务，过程体现在成品中）</span><span class="badge"><span class="box">✓</span>已挂网</span></div>
+        <div class="hint">在此放置过程截图（JPG/PNG直呈）：可预览的成品 + 一键下载链接，文件命名「班级-姓名-学号-12A-内容说明」</div>
+      </li>
+    </ul>
+
+    <div class="sub-h">最终成品（必交）</div>
+    <ul class="deliver">
+      <li>
+        <div class="item-title"><span class="txt">活动简案文档1份（活动主题含口号/流程时间轴不少于4环节/预算表（2000元内）/宣传渠道不少于3个）</span><span class="badge"><span class="box">✓</span>已挂网</span></div>
+        <div class="hint">在此放置成品：可预览的成品 + 一键下载链接，文件命名「班级-姓名-学号-12A-内容说明」</div>
+        <div class="asset">
+          <div class="name">24市营本科3班-李轩宇-2024101010322-12A-活动策划简案.docx<small>DOCX ｜ 山茶屿·冬日围炉煮茶圣诞快闪活动策划简案</small></div>
+          <a class="btn" href="24市营本科3班-李轩宇-2024101010322-12A-活动策划简案.docx" download>一键下载</a>
+        </div>
+        <details><summary>查看内容摘要</summary><ul>
+          <li>活动主题含口号：「一杯暖茶，围炉过冬；在山茶屿，遇见这个圣诞的温度」</li>
+          <li>流程时间轴 4 环节：预热期 → 开幕快闪 → 围炉体验 → 收尾复盘</li>
+          <li>预算表 5 项合计 2000 元（2000 元内）；宣传渠道 5 个（线上 3 + 线下 2）</li>
+        </ul></details>
+      </li>
+      <li>
+        <div class="item-title"><span class="txt">100字品牌关联点说明1份</span><span class="badge"><span class="box">✓</span>已挂网</span></div>
+        <div class="hint">在此放置成品：可预览的成品 + 一键下载链接，文件命名「班级-姓名-学号-12A-内容说明」</div>
+        <div class="asset">
+          <div class="name">24市营本科3班-李轩宇-2024101010322-12A-100字品牌关联点说明.txt<small>TXT ｜ 摘自简案第五部分，约 100 字（110 汉字）</small></div>
+          <a class="btn" href="24市营本科3班-李轩宇-2024101010322-12A-100字品牌关联点说明.txt" download>一键下载</a>
+        </div>
+        <div class="quote">山茶屿主打自然茶饮，本次快闪把品牌茶产品融入圣诞围炉场景，以暖炉、热茶和烤物延续品牌松弛治愈的气质。活动主题、视觉与口号与品牌调性保持一致，借助节日氛围贴近年轻学生；现场打卡与线上返图沉淀品牌口碑，把快闪流量转化为品牌认知和后续到店消费。</div>
+      </li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>
